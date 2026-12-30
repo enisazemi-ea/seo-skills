@@ -1,0 +1,39 @@
+---
+title: Check a list of backlinks
+description: "Open a list of pages and see which backlinks are live, followed and open to Google. Works with one address or a CSV file."
+---
+
+A link building report is only worth something when the links in it still exist. This script opens every page and tells you. A ready table for the result is in the [link building report template](https://enisazemi.me/articles/link-building-report/).
+
+The script opens each page once, looks for links to your domain (subdomains included) and writes one line per page.
+
+## Steps
+
+1. You need two things: the domain that should be linked, and the pages that should link to it. A file can hold one address per line, or be a CSV export with a column named `url`, `page`, `source` or `Referring page URL`.
+2. Run the script:
+
+   ```bash
+   python3 skills/backlink-check/scripts/link_check.py example.com links.csv > result.csv
+   ```
+
+   It waits one second between two pages. Keep that for long lists. For a single page, give the address instead of the file.
+3. Sum up the column `result`:
+
+   | Result | Meaning |
+   |---|---|
+   | live, followed | The link is there, without nofollow, ugc or sponsored |
+   | live, not followed | The link is there, but the link or the whole page is marked |
+   | link not found | The page loads, the link is not in the HTML |
+   | page gone | 404 or 410 |
+   | could not check | The website refused the request or did not answer |
+
+4. Open every page with "link not found" and "could not check" by hand before you call the link lost. Some websites add links with JavaScript, and some answer scripts with 403.
+5. Look at the column `indexable`. A followed link on a noindex page is close to worthless.
+
+## Report
+
+For a client, show: number of links that should be live, number that are live and followed, the lost ones with page and date, and what happens next for each. Do not delete lost links from the list, mark them.
+
+- Paid links should carry `sponsored` or `nofollow`. Google counts links that are bought for rankings as spam: [developers.google.com/search/docs/essentials/spam-policies#link-spam](https://developers.google.com/search/docs/essentials/spam-policies#link-spam)
+- A nofollow link is not a mistake. It can bring visitors.
+- Do not use this list to disavow links. When that makes sense and when not: [enisazemi.me/articles/why-i-did-not-disavow-1863-spam-domains/](https://enisazemi.me/articles/why-i-did-not-disavow-1863-spam-domains/)

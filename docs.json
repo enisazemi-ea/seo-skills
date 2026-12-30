@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.page/schema.json",
+  "name": "SEO skills",
+  "description": "Three SEO checks for AI coding agents and for the terminal: one page, a list of backlinks, hreflang tags.",
+  "sidebar": [
+    { "group": "Start", "pages": [{ "title": "What it is", "href": "/" }] },
+    { "group": "The three checks", "pages": [
+      { "title": "Check one page", "href": "/seo-page-check" },
+      { "title": "Check a list of backlinks", "href": "/backlink-check" },
+      { "title": "Check hreflang tags", "href": "/hreflang-check" }
+    ] }
+  ],
+  "anchors": [{ "icon": "globe", "title": "enisazemi.me", "href": "https://enisazemi.me/" }]
+}

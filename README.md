@@ -32,6 +32,11 @@ Python 3.8 or newer is enough. The scripts only read the pages that you name, pl
 
 The scripts read the HTML as the server sends it, without JavaScript. They do not know whether a page is in the Google index and do not measure rankings. Look at the page yourself before you act on a WARN or FAIL.
 
+## Documentation and data
+
+- [Documentation as a website](https://docs.page/enisazemi-ea/seo-skills)
+- [Notebook: what 177 websites with directory links look like in the new Domain Rating](https://nbviewer.org/github/enisazemi-ea/seo-skills/blob/main/notebooks/dr4-directory-backlinks.ipynb)
+
 ## Tests
 
 ```bash
