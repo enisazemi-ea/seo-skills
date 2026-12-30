@@ -1,0 +1,3 @@
+--markup markdown
+--title "SlugMaker: web addresses from page titles"
+lib/**/*.rb
