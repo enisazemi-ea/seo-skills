@@ -28,6 +28,10 @@ python3 skills/hreflang-check/scripts/hreflang_check.py https://example.com/en/
 
 Python 3.8 or newer is enough. The scripts only read the pages that you name, plus `robots.txt` and the sitemap. They send nothing anywhere else.
 
+## For Go programs
+
+The folder [seocheck](seocheck) is a Go package that checks canonical addresses and hreflang codes in your own tests: `go get github.com/enisazemi-ea/seo-skills/seocheck`.
+
 ## Limits
 
 The scripts read the HTML as the server sends it, without JavaScript. They do not know whether a page is in the Google index and do not measure rankings. Look at the page yourself before you act on a WARN or FAIL.
