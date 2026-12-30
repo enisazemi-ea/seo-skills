@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.github.enisazemi-ea</groupId>
+  <artifactId>robots-rules</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+  <name>Robots Rules</name>
+  <description>Reads robots meta tags and X-Robots-Tag headers and says what a search engine may do.</description>
+  <url>https://github.com/enisazemi-ea/seo-skills/tree/java</url>
+  <licenses>
+    <license><name>MIT</name><url>https://opensource.org/license/mit</url></license>
+  </licenses>
+  <properties>
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.6.3</version>
+        <configuration>
+          <doclint>none</doclint>
+          <windowtitle>Robots Rules 0.1.0</windowtitle>
+        </configuration>
+        <executions>
+          <execution><id>attach-javadocs</id><goals><goal>jar</goal></goals></execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
