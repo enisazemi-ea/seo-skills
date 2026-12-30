@@ -1,0 +1,61 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: ingress-robots-header
+  annotations:
+    policies.kyverno.io/title: Robots header for staging and live websites
+    policies.kyverno.io/category: SEO
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/subject: Ingress
+    policies.kyverno.io/minversion: 1.13.0
+    policies.kyverno.io/description: >-
+      Test websites that Google can open often end up in the search results,
+      and a noindex header that was copied from the test environment takes a
+      live website out of them. The first rule asks for the header
+      "X-Robots-Tag: noindex" on every ingress-nginx Ingress that has a test
+      host. The second rule reports the same header on all other hosts.
+spec:
+  background: true
+  rules:
+    - name: test-host-needs-noindex
+      match:
+        any:
+          - resources:
+              kinds:
+                - Ingress
+      preconditions:
+        all:
+          - key: "{{ request.object.spec.rules[?host].host || `[]` | [?contains(@, 'staging') || contains(@, 'preview') || starts_with(@, 'test.') || starts_with(@, 'dev.') || starts_with(@, 'qa.')] | length(@) }}"
+            operator: GreaterThan
+            value: 0
+      validate:
+        failureAction: Audit
+        message: "This Ingress has a test host. Send the header X-Robots-Tag: noindex, or protect the host with a password, so that it does not appear in Google."
+        anyPattern:
+          - metadata:
+              annotations:
+                nginx.ingress.kubernetes.io/configuration-snippet: "*X-Robots-Tag*noindex*"
+          - metadata:
+              annotations:
+                nginx.ingress.kubernetes.io/auth-type: "?*"
+          - metadata:
+              annotations:
+                nginx.ingress.kubernetes.io/auth-url: "?*"
+    - name: live-host-without-noindex
+      match:
+        any:
+          - resources:
+              kinds:
+                - Ingress
+      preconditions:
+        all:
+          - key: "{{ request.object.spec.rules[?host].host || `[]` | [?contains(@, 'staging') || contains(@, 'preview') || starts_with(@, 'test.') || starts_with(@, 'dev.') || starts_with(@, 'qa.')] | length(@) }}"
+            operator: Equals
+            value: 0
+      validate:
+        failureAction: Audit
+        message: "This Ingress sends a noindex header on a live host. Google will take its pages out of the search results."
+        pattern:
+          metadata:
+            =(annotations):
+              =(nginx.ingress.kubernetes.io/configuration-snippet): "!*X-Robots-Tag*noindex*"

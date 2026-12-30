@@ -1,0 +1,11 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata: {name: ingress-robots-header}
+policies: [../ingress-robots-header.yaml]
+resources: [resources.yaml]
+results:
+  - {policy: ingress-robots-header, rule: test-host-needs-noindex, kind: Ingress, resources: [staging-open], result: fail}
+  - {policy: ingress-robots-header, rule: test-host-needs-noindex, kind: Ingress, resources: [staging-noindex, test-password], result: pass}
+  - {policy: ingress-robots-header, rule: test-host-needs-noindex, kind: Ingress, resources: [live-clean, live-noindex], result: skip}
+  - {policy: ingress-robots-header, rule: live-host-without-noindex, kind: Ingress, resources: [live-noindex], result: fail}
+  - {policy: ingress-robots-header, rule: live-host-without-noindex, kind: Ingress, resources: [live-clean], result: pass}

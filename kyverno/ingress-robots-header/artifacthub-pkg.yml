@@ -1,0 +1,29 @@
+version: 1.0.0
+name: ingress-robots-header
+displayName: Robots header for staging and live websites
+createdAt: "2026-12-30T21:00:00Z"
+description: Reports test websites that Google can index and live websites that send a noindex header
+digest: 29f443e8ca72720f3f7e178f54ba91e6a640c06c9ab992be91b7f40ef1453ae2
+license: MIT
+homeURL: https://enisazemi.me/
+keywords:
+  - kyverno
+  - seo
+  - ingress
+  - noindex
+  - staging
+install: |-
+  ```shell
+  kubectl apply -f https://raw.githubusercontent.com/enisazemi-ea/seo-skills/main/kyverno/ingress-robots-header/ingress-robots-header.yaml
+  ```
+links:
+  - name: source
+    url: https://github.com/enisazemi-ea/seo-skills/tree/main/kyverno/ingress-robots-header
+  - name: Free SEO check
+    url: https://enisazemi.me/tools/website-check/
+provider:
+  name: Enis Azemi
+annotations:
+  kyverno/category: "SEO"
+  kyverno/kubernetesVersion: "1.28"
+  kyverno/subject: "Ingress"
