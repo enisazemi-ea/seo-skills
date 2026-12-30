@@ -1,0 +1,14 @@
+site_name: SEO skills
+site_description: Three SEO checks for AI coding agents and for the terminal, one page, a list of backlinks, hreflang tags.
+site_author: Enis Azemi
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, ""]
+repo_url: https://github.com/enisazemi-ea/seo-skills
+copyright: MIT license, <a href="https://enisazemi.me/">Enis Azemi</a>
+docs_dir: pages
+theme:
+  name: readthedocs
+nav:
+  - What it is: index.md
+  - Check one page: seo-page-check.md
+  - Check a list of backlinks: backlink-check.md
+  - Check hreflang tags: hreflang-check.md
