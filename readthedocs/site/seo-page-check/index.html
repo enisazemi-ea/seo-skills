@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Enis Azemi" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Check one page - SEO skills</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Check one page";
+        var mkdocs_page_input_path = "seo-page-check.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SEO skills
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">What it is</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Check one page</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#steps">Steps</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#how-to-read-the-result">How to read the result</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-it-cannot-show">What it cannot show</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../backlink-check/">Check a list of backlinks</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../hreflang-check/">Check hreflang tags</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SEO skills</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Check one page</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/enisazemi-ea/seo-skills/edit/master/docs/seo-page-check.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="check-one-page">Check one page</h1>
+<p>The check that I run first when a page does not show up in Google. It takes a few seconds and needs no account.</p>
+<p>The script reads one page the way a crawler first gets it, without JavaScript, and prints 16 points as PASS, WARN or FAIL.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Ask for the full address of the page if it is missing. Check the page that matters, not automatically the homepage.</li>
+<li>Run the script:</li>
+</ol>
+<p><code>bash
+   python3 skills/seo-page-check/scripts/page_check.py https://example.com/page/</code></p>
+<p>Add <code>--json</code> when you want to work with the result.
+3. Read the FAIL lines first, in this order:
+   1. Status, Indexing allowed, robots.txt: the page cannot show up in Google.
+   2. Canonical that names another page: Google is told to show that page instead.
+   3. Title, H1, meta description: how the page is understood and shown.
+   4. Everything else.
+4. Open the page or its source for every FAIL and WARN before you call it a problem. A canonical to another page or a noindex can be intended.
+5. Answer with a short list: what is wrong, where it is, the exact change, and how to check it afterwards. Leave out what passed unless somebody asks.</p>
+<h2 id="how-to-read-the-result">How to read the result</h2>
+<ul>
+<li>The lengths for title (15 to 60 characters) and meta description (70 to 160) are rules of thumb. Google has no fixed limit and cuts by width.</li>
+<li>Response time is measured from this computer. It says little about visitors in another country.</li>
+<li>WARN at structured data only means that there is no JSON-LD. Many good pages have none.</li>
+<li>A page that builds its content with JavaScript can fail here and still be fine in Google. Say so, and check the rendered page.</li>
+<li>A 403 or 503 can be a protection against bots. Open the page in a browser before you report it.</li>
+</ul>
+<h2 id="what-it-cannot-show">What it cannot show</h2>
+<p>The script does not know whether the page is in the index, for which searches it ranks, or whether the text is good. For the index, use URL Inspection in Google Search Console.</p>
+<p>The same check without a terminal: <a href="https://enisazemi.me/tools/website-check/">enisazemi.me/tools/website-check/</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="What it is"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../backlink-check/" class="btn btn-neutral float-right" title="Check a list of backlinks">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license, <a href="https://enisazemi.me/">Enis Azemi</a></p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/enisazemi-ea/seo-skills" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../backlink-check/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

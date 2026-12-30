@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Enis Azemi" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Check hreflang tags - SEO skills</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Check hreflang tags";
+        var mkdocs_page_input_path = "hreflang-check.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SEO skills
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">What it is</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../seo-page-check/">Check one page</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../backlink-check/">Check a list of backlinks</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Check hreflang tags</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#steps">Steps</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#good-to-know">Good to know</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SEO skills</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Check hreflang tags</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/enisazemi-ea/seo-skills/edit/master/docs/hreflang-check.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="check-hreflang-tags">Check hreflang tags</h1>
+<p>Most hreflang tags fail for one reason: the other page does not link back. This script follows every tag and looks for it.</p>
+<p>Hreflang only works when all versions name each other. The script reads one page, follows every address in its hreflang tags and checks whether that page links back.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Take a page that exists in all languages, for example the homepage and one deeper page. A template mistake often shows only on deeper pages.</li>
+<li>Run the script:</li>
+</ol>
+<p><code>bash
+   python3 skills/hreflang-check/scripts/hreflang_check.py https://example.com/en/page/</code></p>
+<ol>
+<li>Read the list of problems at the end. Fix them in this order:</li>
+<li>Addresses that answer with an error or redirect.</li>
+<li>Versions without a link back. Both tags are ignored until the return link exists.</li>
+<li>Codes that do not exist. <code>en-UK</code> has to be <code>en-GB</code>, and a country alone (<code>de-</code> or <code>-AT</code>) is not allowed. The language comes first.</li>
+<li>Canonicals: each language version needs a canonical to itself, not to the English page.</li>
+<li>Run it again from another language version. The tags have to be the same on all of them.</li>
+</ol>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Tags can stand in the HTML, in the HTTP header or in the XML sitemap. The script reads the first two. If it finds no tags, look into the sitemap.</li>
+<li><code>x-default</code> is optional. It names the page for everybody who fits no other version.</li>
+<li>Hreflang does not translate and does not bring rankings. It only helps Google to pick the right version.</li>
+<li>Google does not support <code>es-419</code> for Latin America. Use <code>es</code> or one tag per country.</li>
+<li>Google on localized versions: <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">developers.google.com/search/docs/specialty/international/localized-versions</a></li>
+</ul>
+<p>To write new tags: <a href="https://enisazemi.me/tools/hreflang-generator/">enisazemi.me/tools/hreflang-generator/</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../backlink-check/" class="btn btn-neutral float-left" title="Check a list of backlinks"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license, <a href="https://enisazemi.me/">Enis Azemi</a></p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/enisazemi-ea/seo-skills" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../backlink-check/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
