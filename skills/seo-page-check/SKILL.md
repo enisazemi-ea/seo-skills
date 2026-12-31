@@ -43,4 +43,4 @@ The script reads one page the way a crawler first gets it, without JavaScript, a
 
 The script does not know whether the page is in the index, for which searches it ranks, or whether the text is good. For the index, use URL Inspection in Google Search Console.
 
-The same check without a terminal: https://enisazemi.me/tools/website-check/
+The same check without a terminal: [free SEO check for one page](https://enisazemi.me/tools/website-check/)

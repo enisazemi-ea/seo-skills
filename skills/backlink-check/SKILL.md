@@ -42,4 +42,4 @@ For a client, show: number of links that should be live, number that are live an
 
 - Paid links should carry `sponsored` or `nofollow`. Google counts links that are bought for rankings as spam: https://developers.google.com/search/docs/essentials/spam-policies#link-spam
 - A nofollow link is not a mistake. It can bring visitors.
-- Do not use this list to disavow links. When that makes sense and when not: https://enisazemi.me/articles/why-i-did-not-disavow-1863-spam-domains/
+- Do not use this list to disavow links. When that makes sense and when not: [why I did not disavow 1,863 spam domains](https://enisazemi.me/articles/why-i-did-not-disavow-1863-spam-domains/)

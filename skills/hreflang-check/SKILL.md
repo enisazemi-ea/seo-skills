@@ -37,4 +37,4 @@ Hreflang only works when all versions name each other. The script reads one page
 - Google does not support `es-419` for Latin America. Use `es` or one tag per country.
 - Google on localized versions: https://developers.google.com/search/docs/specialty/international/localized-versions
 
-To write new tags: https://enisazemi.me/tools/hreflang-generator/
+To write new tags: [hreflang generator](https://enisazemi.me/tools/hreflang-generator/)
